@@ -541,6 +541,9 @@ if (window.injectedMC !== 1) {
                 }
 
                 if (mutation.type === 'attributes' && mutation.attributeName === 'src') {
+                    if (originalImg.src && originalImg.src.startsWith('data:image')) {
+                        return; // Ignore if it's the base64 we just applied
+                    }
                     clonedImg.remove();
                     originalImg.removeAttribute('data-is-processed')
                     originalImg.removeAttribute('data-is-colored')

@@ -108,12 +108,11 @@ def colorize_image_data():
         image = PIL.Image.open(imgio)
         image = np.array(image)
 
-        if not img_data:
-            coloredness = distance_from_grayscale(image)
-            print(f'[+] [{rid}] Image distance from grayscale: {coloredness}')
-            if coloredness > 1:
-                print(f'[+] [{rid}] Image already colored: {coloredness}')
-                return jsonify({'msg': f'Image: {img_name}, Already colored: {coloredness} > 1'})
+        coloredness = distance_from_grayscale(image)
+        print(f'[+] [{rid}] Image distance from grayscale: {coloredness}')
+        if coloredness > 1.5:
+            print(f'[+] [{rid}] Image already colored: {coloredness}, aborting processing to prevent loops')
+            return jsonify({'msg': f'Image: {img_name}, Already colored: {coloredness} > 1'})
 
         if denoise:
             print(f'[*] [{rid}] Denoising image...')

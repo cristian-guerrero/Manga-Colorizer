@@ -30,7 +30,7 @@ class AlacGANStrategy(ColorizationStrategy):
 
     def load_weights(self, path):
         try:
-            state_dict = torch.load(path, map_location=self.device)
+            state_dict = torch.load(path, map_location=self.device, weights_only=False)
             if 'module' in list(state_dict.keys())[0]:
                 state_dict = {k.replace('module.', ''): v for k, v in state_dict.items()}
             self.model.generator.load_state_dict(state_dict)
@@ -74,7 +74,7 @@ class CycleGANStrategy(ColorizationStrategy):
 
     def load_weights(self, path):
         try:
-            checkpoint = torch.load(path, map_location=self.device)
+            checkpoint = torch.load(path, map_location=self.device, weights_only=False)
             if isinstance(checkpoint, dict) and 'state_dict' in checkpoint:
                 sd = checkpoint['state_dict']
             elif isinstance(checkpoint, dict) and 'model' in checkpoint:

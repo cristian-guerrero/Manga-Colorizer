@@ -39,11 +39,11 @@ class FFDNetDenoiser:
         weights_name = 'net_rgb.pth' if self.channels == 3 else 'net_gray.pth'
         weights_path = os.path.join(self.weights_dir, weights_name)
         if self.device == 'cuda':
-            state_dict = torch.load(weights_path, map_location=torch.device('cpu'))
+            state_dict = torch.load(weights_path, map_location=torch.device('cpu'), weights_only=False)
             device_ids = [0]
             self.model = nn.DataParallel(self.model, device_ids=device_ids).cuda()
         else:
-            state_dict = torch.load(weights_path, map_location='cpu')
+            state_dict = torch.load(weights_path, map_location='cpu', weights_only=False)
             # CPU mode: remove the DataParallel wrapper
             state_dict = remove_dataparallel_wrapper(state_dict)
         self.model.load_state_dict(state_dict)

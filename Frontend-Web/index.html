@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MangaColorizerPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- JSZip for Folder Downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-red">Manga</span>Colorizer<span class="logo-red">Pro</span>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Billing</a>
+            <a href="#">Settings</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <header class="page-header">
+            <h1>Welcome back, Cristian Guerrero!</h1>
+            <p>Here's a summary of your account to start coloring.</p>
+        </header>
+
+        <!-- Main Card -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Colorizer Studio</h2>
+                <div class="card-actions">
+                    <button class="btn btn-icon" id="clear-btn" title="Clear all">✕</button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                
+                <!-- UPLOAD STATE -->
+                <div id="upload-stage" class="stage active">
+                    <div class="drop-zone" id="drop-zone">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <h3>Drag & Drop Manga Pages</h3>
+                        <p>Upload a single image or drop an entire folder to process in batch.</p>
+                        
+                        <div class="upload-buttons">
+                            <label class="btn btn-secondary">
+                                Select Image
+                                <input type="file" id="file-input" accept="image/*" class="hidden-input">
+                            </label>
+                            <label class="btn btn-secondary">
+                                Select Folder
+                                <input type="file" id="folder-input" webkitdirectory directory multiple class="hidden-input">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROCESSING STATE -->
+                <div id="processing-stage" class="stage hidden">
+                    <div class="processing-status">
+                        <h3>Processing <span id="queue-count">0/0</span></h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p id="processing-filename" class="text-muted">Initializing AI models...</p>
+                        <div class="loader-spinner"></div>
+                    </div>
+                </div>
+
+                <!-- VIEWER STATE -->
+                <div id="viewer-stage" class="stage hidden">
+                    
+                    <div class="slider-container" id="slider-container">
+                        <div class="slider-img slider-img-bw" id="slider-img-bw"></div>
+                        <div class="slider-img slider-img-color" id="slider-img-color"></div>
+                        
+                        <div class="slider-handle" id="slider-handle">
+                            <div class="slider-arrows">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                        </div>
+                        
+                        <!-- Badges -->
+                        <span class="badge badge-left">Original</span>
+                        <span class="badge badge-right">Colorized</span>
+                    </div>
+
+                    <!-- Gallery Strip (for batches) -->
+                    <div class="gallery-strip hidden" id="gallery-strip">
+                        <!-- Thumbnails injected here -->
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="card-footer hidden" id="card-footer">
+                <button class="btn btn-primary" id="status-btn" disabled>Colorization Complete!</button>
+                <button class="btn btn-secondary" id="download-btn">Download</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

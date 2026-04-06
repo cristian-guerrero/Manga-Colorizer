@@ -11,7 +11,7 @@ import gc
 
 import PIL.Image
 import numpy as np
-from flask import Flask, request, jsonify, abort
+from flask import Flask, request, jsonify, abort, send_from_directory
 from flask_cors import CORS
 
 from denoisator import MangaDenoiser
@@ -20,8 +20,7 @@ from upscalator import MangaUpscaler
 from utils.utils import distance_from_grayscale, generate_random_id, \
     image_to_base64, load_image_as_base64, save_image, sanitize_string, clear_torch_cache
 
-
-app = Flask(__name__)
+app = Flask(__name__, static_folder='../Frontend-Web', static_url_path='')
 CORS(app, resources={r"/*": {"origins": "*"}})
 
 DEFAULT_MODEL_PATHS = {
@@ -48,7 +47,7 @@ class ModelSettings:
 
 @app.route('/')
 def index():
-    return 'Manga Colorizer is Up and Running!'
+    return app.send_static_file('index.html')
 
 
 @app.route('/colorize-image-data', methods=['POST'])

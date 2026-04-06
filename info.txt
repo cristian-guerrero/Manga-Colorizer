@@ -1,0 +1,10 @@
+distrobox assemble create --file distrobox.ini
+
+distrobox enter manga-colorizer
+
+./setup-env.sh
+
+source .venv/bin/activate
+cd Backend
+python3 app-stream.py
+

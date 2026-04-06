@@ -3,4 +3,4 @@ __pycache__/
 Backend/networks/generator.zip
 Backend/manga/*
 .vs/
-
+.venv/

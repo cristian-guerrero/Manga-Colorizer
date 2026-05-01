@@ -61,6 +61,7 @@ def colorize_image_data():
         img_data = req_json.get('imgData')
         img_width = req_json.get('imgWidth', -1)
         img_height = req_json.get('imgHeight', -1)
+        img_size = req_json.get('imgSize', 0)
         colorize = req_json.get('colorize', config.colorize)
         upscale = req_json.get('upscale', config.upscale)
         denoise = req_json.get('denoise', config.denoise)
@@ -119,7 +120,7 @@ def colorize_image_data():
 
         if colorize:
             print(f'[*] [{rid}] Colorizing image...')
-            image = colorize_image(rid, image, colorizer)
+            image = colorize_image(rid, image, colorizer, img_size)
 
         if upscale:
             print(f'[*] [{rid}] Upscaling image...')
